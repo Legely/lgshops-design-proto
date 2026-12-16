@@ -32,15 +32,32 @@
       kicker: "ВЫРУЧКА ЗА 24 ЧАСА",
       revenue: "28 450 ₽",
       delta: "+14.2% · 64 заказа",
+      hourly: true,
       bars: [
-        { label: "00ч", rev: 2100, ord: 5 },
-        { label: "03ч", rev: 1450, ord: 3 },
-        { label: "06ч", rev: 1900, ord: 4 },
-        { label: "09ч", rev: 4120, ord: 9 },
-        { label: "12ч", rev: 5380, ord: 12 },
-        { label: "15ч", rev: 4980, ord: 11 },
-        { label: "18ч", rev: 6420, ord: 14 },
-        { label: "21ч", rev: 2100, ord: 6 },
+        { label: "00", full: "00:00", rev: 620, ord: 2 },
+        { label: "01", full: "01:00", rev: 480, ord: 1 },
+        { label: "02", full: "02:00", rev: 390, ord: 1 },
+        { label: "03", full: "03:00", rev: 290, ord: 1 },
+        { label: "04", full: "04:00", rev: 350, ord: 1 },
+        { label: "05", full: "05:00", rev: 420, ord: 1 },
+        { label: "06", full: "06:00", rev: 580, ord: 2 },
+        { label: "07", full: "07:00", rev: 740, ord: 2 },
+        { label: "08", full: "08:00", rev: 960, ord: 2 },
+        { label: "09", full: "09:00", rev: 1240, ord: 3 },
+        { label: "10", full: "10:00", rev: 1480, ord: 3 },
+        { label: "11", full: "11:00", rev: 1620, ord: 4 },
+        { label: "12", full: "12:00", rev: 1890, ord: 4 },
+        { label: "13", full: "13:00", rev: 1710, ord: 4 },
+        { label: "14", full: "14:00", rev: 1540, ord: 3 },
+        { label: "15", full: "15:00", rev: 1680, ord: 4 },
+        { label: "16", full: "16:00", rev: 1850, ord: 4 },
+        { label: "17", full: "17:00", rev: 2120, ord: 5 },
+        { label: "18", full: "18:00", rev: 2490, ord: 6 },
+        { label: "19", full: "19:00", rev: 1980, ord: 4 },
+        { label: "20", full: "20:00", rev: 1460, ord: 3 },
+        { label: "21", full: "21:00", rev: 1120, ord: 2 },
+        { label: "22", full: "22:00", rev: 810, ord: 1 },
+        { label: "23", full: "23:00", rev: 630, ord: 1 },
       ],
     },
     "7d": {
@@ -395,13 +412,17 @@
     const peakIdx = data.bars.findIndex((b) => b.rev === maxRev);
 
     const wrap = $("chartBars");
+    wrap.classList.toggle("hourly", Boolean(data.hourly));
     wrap.innerHTML = data.bars
       .map((b, i) => {
-        const pct = Math.max(12, Math.round((b.rev / maxRev) * 100));
+        const pct = Math.max(10, Math.round((b.rev / maxRev) * 100));
+        const showOnMobile = !data.hourly || i % 4 === 0 || i === data.bars.length - 1;
+        const showOnDesktop = !data.hourly || i % 2 === 0 || i === data.bars.length - 1;
+        const lblText = showOnDesktop ? b.label : "";
         return `
           <div class="bar-col ${i === peakIdx ? "active" : ""}" data-bar-idx="${i}">
             <div class="bar-stick" style="height:${pct}%;"></div>
-            <span class="bar-lbl">${b.label}</span>
+            <span class="bar-lbl ${showOnMobile ? "" : "mobile-hide"}">${lblText}</span>
           </div>`;
       })
       .join("");
@@ -410,7 +431,7 @@
       const item = data.bars[idx];
       if (!item) return;
       wrap.querySelectorAll(".bar-col").forEach((c, i) => c.classList.toggle("active", i === idx));
-      $("chartSelectedReadout").textContent = `${item.label} · ${item.rev.toLocaleString("ru-RU")} ₽ · ${item.ord} заказов`;
+      $("chartSelectedReadout").textContent = `${item.full || item.label} · ${item.rev.toLocaleString("ru-RU")} ₽ · ${item.ord} заказов`;
     }
 
     selectBar(peakIdx);
@@ -444,13 +465,10 @@
             <h3 class="tile-title" style="font-size:15.5px; margin-top:11px;">${escapeHtml(b0.name)}</h3>
             <div class="mono muted" style="font-size:11px; margin-top:3px;">${on ? b0.ramMb + " MB" : "0 MB"} · TG-панель вкл. · Bridge OK</div>
           </div>
-          <label class="hw-switch" title="Запуск / Пауза">
-            <input type="checkbox" ${on ? "checked" : ""} data-quick-toggle="${b0.id}" />
-            <span class="hw-track"></span>
-          </label>
+          <span class="chip ${on ? "chip-ok" : ""}"><span class="dot ${on ? "dot-ok" : "dot-muted"}"></span>${on ? "Онлайн" : "Пауза"}</span>
         </div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:18px; gap:8px;">
-          <span class="chip ${on ? "chip-ok" : ""}"><span class="dot ${on ? "dot-ok" : "dot-muted"}"></span>${on ? "Онлайн · " + b0.orders24h + " зак." : "На паузе"}</span>
+          <span class="mono muted" style="font-size:12px;">Заказов за 24ч: <strong style="color:var(--ink);">${b0.orders24h}</strong></span>
           <button class="btn btn-subtle btn-sm" data-open-bot-log="${b0.logSrc}" type="button">Логи</button>
         </div>
       `;
@@ -465,10 +483,7 @@
             <h3 class="tile-title" style="font-size:15.5px; margin-top:11px;">${escapeHtml(b1.name)}</h3>
             <div class="mono muted" style="font-size:11px; margin-top:3px;">${on ? b1.ramMb + " MB" : "0 MB"} · EventListener · Bridge OK</div>
           </div>
-          <label class="hw-switch" title="Запуск / Пауза">
-            <input type="checkbox" ${on ? "checked" : ""} data-quick-toggle="${b1.id}" />
-            <span class="hw-track"></span>
-          </label>
+          <span class="chip ${on ? "chip-ok" : ""}"><span class="dot ${on ? "dot-ok" : "dot-muted"}"></span>${on ? "Онлайн" : "Пауза"}</span>
         </div>
         <div style="border-top:1px solid var(--border); padding-top:13px; margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <div>
@@ -480,9 +495,6 @@
       `;
     }
 
-    document.querySelectorAll("[data-quick-toggle]").forEach((inp) => {
-      inp.addEventListener("change", () => toggleBot(inp.dataset.quickToggle));
-    });
     document.querySelectorAll("[data-open-bot-log]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.consoleSource = btn.dataset.openBotLog;
