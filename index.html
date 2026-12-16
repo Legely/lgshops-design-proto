@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGShops — Панель управления ботами</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app" id="appRoot">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-left">
+            <div class="brand-mark">LG</div>
+            <div class="brand-name">LGSHOPS</div>
+          </div>
+          <span class="brand-ver">v0.1</span>
+        </div>
+
+        <div class="host-bar">
+          <div class="host-bar-left">
+            <span class="dot dot-ok"></span>
+            <span>WIN-SRV · CF TUNNEL</span>
+          </div>
+          <span class="num" id="sidebarRam">612M/4G</span>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div>
+            <div class="nav-head"><span>Рабочий контур</span></div>
+            <nav class="nav-list">
+              <button class="nav-item active" data-view="overview" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+                  <span class="nav-item-label">Обзор</span>
+                </span>
+              </button>
+
+              <button class="nav-item" data-view="shops" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M12 3v4"/><circle cx="9" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>
+                  <span class="nav-item-label">Магазины и боты</span>
+                </span>
+                <span class="nav-badge num" id="navBotsCount">2/2</span>
+              </button>
+
+              <button class="nav-item" data-view="delivery" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7.3L12 12l8.7-4.7"/><path d="M12 22V12"/></svg>
+                  <span class="nav-item-label">Склад и автовыдача</span>
+                </span>
+                <span class="nav-badge num" id="navStockCount">3</span>
+              </button>
+
+              <button class="nav-item" data-view="plugins" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v5"/><path d="M8 7h8v4a4 4 0 0 1-8 0V7z"/><path d="M12 15v7"/></svg>
+                  <span class="nav-item-label">Плагины</span>
+                </span>
+                <span class="nav-badge num">6</span>
+              </button>
+            </nav>
+          </div>
+
+          <div>
+            <div class="nav-head">
+              <span>Мои разделы</span>
+              <button class="nav-add" id="openNewSectionBtn" type="button" title="Создать свой раздел">+</button>
+            </div>
+            <nav class="nav-list" id="customNavList"></nav>
+          </div>
+
+          <div>
+            <div class="nav-head"><span>Контроль</span></div>
+            <nav class="nav-list">
+              <button class="nav-item" data-view="access" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span class="nav-item-label">Доступ и AI / MCP</span>
+                </span>
+              </button>
+
+              <button class="nav-item" data-view="settings" type="button">
+                <span class="nav-item-left">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  <span class="nav-item-label">Хост и Telegram</span>
+                </span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-foot">
+        <button class="btn btn-subtle btn-full btn-sm" id="openThemeSidebarBtn" type="button" style="justify-content:space-between;">
+          <span style="display:flex; align-items:center; gap:8px;">
+            <span class="color-dot-preview"></span>
+            <span>Настроить цвета</span>
+          </span>
+          <span class="mono dim" style="font-size:10.5px;">Тема</span>
+        </button>
+
+        <div class="owner-box">
+          <div class="owner-left">
+            <div class="owner-ava">OW</div>
+            <div>
+              <div style="font-size:12.5px; font-weight:600; line-height:1.2;">owner</div>
+              <div class="mono dim" style="font-size:10.5px;">Turnstile · Приват</div>
+            </div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="openAuthPreviewBtn" type="button">Вход</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-btn" id="mobileMenuBtn" type="button" aria-label="Меню">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="crumb">
+            <span class="crumb-title" id="crumbTitle">Обзор</span>
+            <span class="crumb-sub" id="crumbSub">FunPay Cardinal & Playerok Universal · локальный хост</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-subtle btn-sm" id="openCmdBtn" type="button">
+            <span class="cmd-label">Поиск команд</span>
+            <span class="kbd">Ctrl+K</span>
+          </button>
+          <button class="btn btn-subtle btn-sm" id="openThemeTopBtn" type="button" title="Редактор цветов дизайна">
+            <span class="color-dot-preview"></span>
+            <span class="cmd-label">Цвета</span>
+          </button>
+          <button class="btn btn-surface btn-sm" id="toggleConsoleBtn" type="button">
+            <span class="dot dot-accent"></span>
+            Консоль
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ====================================
+             VIEW 1: ОБЗОР (BENTO GRID)
+             ==================================== -->
+        <section class="view active" id="view-overview">
+          <div class="bento">
+            <!-- HERO ACCENT TILE -->
+            <div class="tile tile-hero c-5">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span class="tile-kicker" id="heroPeriodLabel">ВЫРУЧКА ЗА 24 ЧАСА</span>
+                <span class="chip-hero" id="heroLiveChip">LIVE · 2/2 БОТА</span>
+              </div>
+              <div class="hero-num num" id="heroRevenue">28 450 ₽</div>
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span class="chip-hero" id="heroDeltaChip">+14.2% · 64 заказа</span>
+                <span class="mono" style="font-size:11.5px; font-weight:700;">FP 66% / PO 34%</span>
+              </div>
+            </div>
+
+            <!-- QUICK BOT 1 TILE -->
+            <div class="tile c-4" id="overviewBot0"></div>
+
+            <!-- RAM GAUGE TILE -->
+            <div class="tile c-3" style="align-items:center; text-align:center;">
+              <span class="tile-kicker">WINDOWS HOST RAM</span>
+              <svg viewBox="0 0 110 110" style="width:108px; height:108px; margin:6px 0;">
+                <circle cx="55" cy="55" r="44" fill="none" stroke="var(--border)" stroke-width="9"/>
+                <circle id="ramRingCircle" cx="55" cy="55" r="44" fill="none" stroke="var(--accent)" stroke-width="9" stroke-dasharray="276" stroke-dashoffset="234" stroke-linecap="round" transform="rotate(-90 55 55)"/>
+                <text x="55" y="59" text-anchor="middle" fill="var(--ink)" font-family="Unbounded, sans-serif" font-size="18" font-weight="700" id="ramRingPct">15%</text>
+              </svg>
+              <div class="mono muted" style="font-size:11.5px;" id="ramRingSub">612 MB / 4.0 GB</div>
+            </div>
+
+            <!-- KINETIC BAR CHART TILE -->
+            <div class="tile c-7">
+              <div class="tile-head" style="margin-bottom:4px;">
+                <div>
+                  <h2 class="tile-title">Пики продаж и заказов</h2>
+                  <p class="tile-sub" id="chartSelectedReadout">Пик: 18:00 · 6 420 ₽ · 14 заказов</p>
+                </div>
+                <div class="seg" id="periodSeg">
+                  <button class="seg-btn active" data-period="24h" type="button">24ч</button>
+                  <button class="seg-btn" data-period="7d" type="button">7д</button>
+                  <button class="seg-btn" data-period="30d" type="button">30д</button>
+                </div>
+              </div>
+              <div class="chart-bars" id="chartBars"></div>
+            </div>
+
+            <!-- QUICK BOT 2 + MCP STATUS TILE -->
+            <div class="tile c-5" id="overviewBot1"></div>
+
+            <!-- RECENT ORDERS & BRIDGE EVENTS -->
+            <div class="tile c-12">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">Последние заказы и события моста</h2>
+                  <p class="tile-sub">Единый журнал FunPay + Playerok + автовыдача + AI / MCP</p>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-subtle btn-sm" data-jump="delivery" type="button">К складу</button>
+                  <button class="btn btn-surface btn-sm" id="openConsoleFromOverview" type="button">Открыть логи</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Время</th>
+                      <th>Источник</th>
+                      <th>Событие / Лот</th>
+                      <th>Сумма</th>
+                      <th>Статус</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono dim">11:14:22</td>
+                      <td><span class="chip">FP</span> Основной FunPay</td>
+                      <td>Xbox Game Pass Ultimate 1 мес — автовыдача со склада #1</td>
+                      <td class="mono num">390 ₽</td>
+                      <td><span class="chip chip-ok"><span class="dot dot-ok"></span>Выдан</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono dim">11:09:05</td>
+                      <td><span class="chip">PO</span> Playerok Main</td>
+                      <td>Steam Wallet 500 RUB — списан с общего склада #2</td>
+                      <td class="mono num">520 ₽</td>
+                      <td><span class="chip chip-ok"><span class="dot dot-ok"></span>Выдан</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono dim">10:52:41</td>
+                      <td><span class="chip">FP</span> Основной FunPay</td>
+                      <td>Автоподнятие 18 лотов (FunPay Cardinal)</td>
+                      <td class="mono dim">—</td>
+                      <td><span class="chip">Готово</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono dim">10:41:10</td>
+                      <td><span class="chip chip-accent">MCP</span> AI-ассистент</td>
+                      <td>Вызов <span class="mono">read_bot_logs(shop="po-1")</span> по токену <span class="mono">lgs_9aF2•••</span></td>
+                      <td class="mono dim">—</td>
+                      <td><span class="chip chip-accent">read</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================
+             VIEW 2: МАГАЗИНЫ И БОТЫ
+             ==================================== -->
+        <section class="view" id="view-shops">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input class="input" id="shopSearch" type="text" placeholder="Поиск магазина или площадки..." />
+              </div>
+              <div class="seg" id="shopFilterSeg">
+                <button class="seg-btn active" data-filter="all" type="button">Все</button>
+                <button class="seg-btn" data-filter="running" type="button">Онлайн</button>
+                <button class="seg-btn" data-filter="stopped" type="button">Пауза</button>
+              </div>
+            </div>
+            <button class="btn btn-accent" id="openAddShopBtn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              Подключить магазин
+            </button>
+          </div>
+
+          <div class="bento" id="botsGrid"></div>
+        </section>
+
+        <!-- ====================================
+             VIEW 3: СКЛАД И АВТОВЫДАЧА
+             ==================================== -->
+        <section class="view" id="view-delivery">
+          <div class="toolbar">
+            <div>
+              <h2 class="tile-title" style="font-size:15px;">Общий склад и объединённая автовыдача</h2>
+              <p class="tile-sub">Один пул ключей для FunPay и Playerok — списание в транзакции без дублей</p>
+            </div>
+            <button class="btn btn-accent" id="openAddStockBtn" type="button">+ Пополнить склад</button>
+          </div>
+
+          <div class="bento">
+            <div class="tile c-5" style="justify-content:flex-start;">
+              <div class="tile-head">
+                <span class="tile-title">Позиции каталога</span>
+                <span class="chip num" id="stockItemsCountChip">3 товара</span>
+              </div>
+              <div id="stockList"></div>
+            </div>
+
+            <div class="tile c-7" id="stockDetailPane" style="justify-content:flex-start;"></div>
+
+            <div class="tile c-12">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">Объединённые команды ботов</h2>
+                  <p class="tile-sub">Настраиваются один раз и действуют на выбранные магазины</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Автоответ на отзыв (5★)</div>
+                    <div class="switch-desc">FunPay #1 + Playerok #1 · «Спасибо за покупку! Будем рады снова.»</div>
+                  </div>
+                  <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Автоответ на отзывы" /><span class="hw-track"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Приветствие новому покупателю</div>
+                    <div class="switch-desc">Автосообщение при первом контакте в чате площадки</div>
+                  </div>
+                  <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Приветствие покупателям" /><span class="hw-track"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Автоподнятие лотов по расписанию</div>
+                    <div class="switch-desc">Синхронное управление через мост ядра без риска лимитов</div>
+                  </div>
+                  <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Автоподнятие лотов" /><span class="hw-track"></span></label>
+                </div>
+                <div class="switch-row">
+                  <div>
+                    <div class="switch-title">Уведомление при остатке &lt; 5 шт.</div>
+                    <div class="switch-desc">Алерт в отдельный Telegram-бот ядра при исчерпании ключей</div>
+                  </div>
+                  <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Алерт низкого остатка" /><span class="hw-track"></span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================
+             VIEW 4: ПЛАГИНЫ
+             ==================================== -->
+        <section class="view" id="view-plugins">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="seg" id="pluginTierSeg">
+                <button class="seg-btn active" data-tier="all" type="button">Все (6)</button>
+                <button class="seg-btn" data-tier="bot" type="button">Плагины ботов</button>
+                <button class="seg-btn" data-tier="core" type="button">Плагины ядра</button>
+              </div>
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input class="input" id="pluginSearch" type="text" placeholder="Поиск плагина..." />
+              </div>
+            </div>
+            <button class="btn btn-surface" id="uploadPluginBtn" type="button">Загрузить .py / пакет</button>
+          </div>
+
+          <div class="cards-3" id="pluginsGrid"></div>
+        </section>
+
+        <!-- ====================================
+             VIEW 5: МОИ РАЗДЕЛЫ (ДИНАМИЧЕСКИЙ)
+             ==================================== -->
+        <section class="view" id="view-custom">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input class="input" id="customSearch" type="text" placeholder="Поиск по записям..." />
+              </div>
+              <div class="seg" id="customLayoutSeg">
+                <button class="seg-btn active" data-layout="table" type="button">Таблица</button>
+                <button class="seg-btn" data-layout="cards" type="button">Карточки</button>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-danger btn-sm" id="deleteCustomSectionBtn" type="button">Удалить раздел</button>
+              <button class="btn btn-accent" id="openAddRecordBtn" type="button">+ Добавить запись</button>
+            </div>
+          </div>
+
+          <div id="customSectionContent"></div>
+        </section>
+
+        <!-- ====================================
+             VIEW 6: ДОСТУП И AI / MCP
+             ==================================== -->
+        <section class="view" id="view-access">
+          <div class="bento">
+            <div class="tile c-4">
+              <span class="tile-kicker">CLOUDFLARE TURNSTILE</span>
+              <div class="disp" style="font-size:18px; color:var(--ok); margin:10px 0 4px;">Активна</div>
+              <div class="muted" style="font-size:12px;">Проверка входа, регистрации и setup</div>
+            </div>
+            <div class="tile c-4">
+              <span class="tile-kicker">РЕГИСТРАЦИЯ И ЗАЩИТА</span>
+              <div class="disp" style="font-size:18px; margin:10px 0 4px;">Только инвайты</div>
+              <div class="muted" style="font-size:12px;">Lockout: 5 ошибок · 15 мин · Setup-токен</div>
+            </div>
+            <div class="tile c-4">
+              <span class="tile-kicker">MCP-СЕРВЕР ДЛЯ ИИ</span>
+              <div class="disp" style="font-size:18px; color:var(--accent); margin:10px 0 4px;">/mcp · HTTP</div>
+              <div class="muted" style="font-size:12px;">Bearer-токены + журнал аудита</div>
+            </div>
+
+            <div class="tile c-6" style="justify-content:flex-start;">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">Инвайт-ключи</h2>
+                  <p class="tile-sub">Одноразовые коды с ролью и сроком</p>
+                </div>
+                <button class="btn btn-accent btn-sm" id="createInviteBtn" type="button">+ Создать ключ</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Код</th><th>Метка</th><th>Роль</th><th>Статус</th><th></th></tr>
+                  </thead>
+                  <tbody id="invitesTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tile c-6" style="justify-content:flex-start;">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">API-токены нейросетей (MCP)</h2>
+                  <p class="tile-sub">Подключение Claude / Gemini / агентов</p>
+                </div>
+                <button class="btn btn-surface btn-sm" id="createMcpTokenBtn" type="button">+ Новый токен</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Токен / Агент</th><th>Права</th><th>confirm</th><th></th></tr>
+                  </thead>
+                  <tbody id="mcpTokensTbody"></tbody>
+                </table>
+              </div>
+              <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+                <div class="tile-kicker" style="margin-bottom:8px;">ДОСТУПНЫЕ MCP TOOLS</div>
+                <div class="btn-group">
+                  <span class="chip">list_shops</span>
+                  <span class="chip">get_stats</span>
+                  <span class="chip">read_bot_logs</span>
+                  <span class="chip">restart_bot</span>
+                  <span class="chip">update_bot_config</span>
+                  <span class="chip">manage_catalog</span>
+                  <span class="chip">manage_section_records</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====================================
+             VIEW 7: ХОСТ И TELEGRAM
+             ==================================== -->
+        <section class="view" id="view-settings">
+          <div class="bento">
+            <div class="tile c-6" style="justify-content:flex-start;">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">Windows-служба и Cloudflare Tunnel</h2>
+                  <p class="tile-sub">Фоновая работа на сервере без входа в систему и без белого IP</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Служба Windows (WinSW)</label>
+                  <input class="input mono" value="LGShopsCore · Running (PID 4120)" readonly />
+                </div>
+                <div class="field">
+                  <label>Cloudflare Tunnel</label>
+                  <input class="input mono" value="cloudflared · panel.myshop.example" readonly />
+                </div>
+                <div class="field full">
+                  <div class="switch-row">
+                    <div>
+                      <div class="switch-title">Автозапуск ботов при старте Windows</div>
+                      <div class="switch-desc">Поднимать Cardinal и Playerok сразу после перезагрузки сервера</div>
+                    </div>
+                    <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Автозапуск ботов" /><span class="hw-track"></span></label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <div class="switch-row">
+                    <div>
+                      <div class="switch-title">Доверять CF-Connecting-IP (Cloudflare)</div>
+                      <div class="switch-desc">Точный rate-limit по реальному IP посетителя</div>
+                    </div>
+                    <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="CF-Connecting-IP" /><span class="hw-track"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tile c-6" style="justify-content:flex-start;">
+              <div class="tile-head">
+                <div>
+                  <h2 class="tile-title">Отдельный Telegram-бот-уведомитель</h2>
+                  <p class="tile-sub">Работает параллельно с родными TG-панелями ботов</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label>Бот-уведомитель ядра</label>
+                  <input class="input mono" value="@lgshops_notify_bot" />
+                </div>
+                <div class="field">
+                  <label>Привязка владельца</label>
+                  <input class="input mono" value="Привязан (ID 582910442)" readonly />
+                </div>
+                <div class="field full">
+                  <div class="switch-row">
+                    <div>
+                      <div class="switch-title">Заказы и ошибки автовыдачи</div>
+                      <div class="switch-desc">Сводные уведомления по FunPay и Playerok в один чат</div>
+                    </div>
+                    <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Уведомления о заказах" /><span class="hw-track"></span></label>
+                  </div>
+                </div>
+                <div class="field full">
+                  <div class="switch-row">
+                    <div>
+                      <div class="switch-title">Вход с нового IP и падение бота</div>
+                      <div class="switch-desc">Мгновенный алерт безопасности и состояния процессов</div>
+                    </div>
+                    <label class="hw-switch"><input type="checkbox" checked data-toast-toggle="Алерт безопасности" /><span class="hw-track"></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tile c-12">
+              <div class="tile-head" style="margin-bottom:0;">
+                <div>
+                  <h2 class="tile-title">Внешний вид и обслуживание</h2>
+                  <p class="tile-sub">Цвета интерфейса сохраняются в браузере; бэкап включает БД SQLite и конфиги ботов</p>
+                </div>
+                <div class="btn-group">
+                  <button class="btn btn-accent btn-sm" id="openThemeSettingsBtn" type="button">Открыть редактор цветов</button>
+                  <button class="btn btn-surface btn-sm" id="backupNowBtn" type="button">Создать бэкап (.zip)</button>
+                  <button class="btn btn-subtle btn-sm" id="restartAllBotsBtn" type="button">Рестарт всех ботов</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- BOTTOM DOCKED LIVE CONSOLE (BENTO STYLE) -->
+    <section class="console-drawer" id="consoleDrawer" aria-label="Живая консоль логов">
+      <div class="console-bar">
+        <div class="console-tabs" id="consoleTabs">
+          <button class="console-tab active" data-src="all" type="button">Все потоки</button>
+          <button class="console-tab" data-src="FP-CARDINAL" type="button">FP-CARDINAL #1</button>
+          <button class="console-tab" data-src="PO-UNIVERSAL" type="button">PO-UNIVERSAL #1</button>
+          <button class="console-tab" data-src="CORE" type="button">CORE / DELIVERY</button>
+          <button class="console-tab" data-src="MCP" type="button">MCP</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-ghost btn-sm mono" id="consolePauseBtn" type="button">Пауза</button>
+          <button class="btn btn-ghost btn-sm mono" id="consoleClearBtn" type="button">Очистить</button>
+          <button class="btn btn-ghost btn-sm" id="consoleCloseBtn" type="button">✕</button>
+        </div>
+      </div>
+      <div class="console-body" id="consoleBody"></div>
+    </section>
+  </div>
+
+  <!-- LIVE THEME & COLOR CUSTOMIZER DRAWER -->
+  <aside class="theme-drawer" id="themeDrawer" aria-label="Редактор цветов дизайна">
+    <div class="modal-head">
+      <div>
+        <div class="tile-title">Редактор дизайна</div>
+        <div class="tile-sub">Все изменения применяются сразу и сохраняются</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="closeThemeBtn" type="button">✕</button>
+    </div>
+
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:16px; flex:1;">
+      <div>
+        <div class="tile-kicker" style="margin-bottom:8px;">ГОТОВЫЕ ПАЛИТРЫ</div>
+        <div class="preset-grid" id="themePresets"></div>
+      </div>
+
+      <div>
+        <div class="tile-kicker" style="margin-bottom:8px;">ТОНКАЯ НАСТРОЙКА ЦВЕТОВ</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="color-row">
+            <div>
+              <div style="font-size:12.5px; font-weight:600;">Акцентный цвет</div>
+              <div class="mono dim" style="font-size:11px;" id="hexAccent">#c8ff2e</div>
+            </div>
+            <input type="color" id="pickAccent" value="#c8ff2e" />
+          </div>
+
+          <div class="color-row">
+            <div>
+              <div style="font-size:12.5px; font-weight:600;">Фон страницы</div>
+              <div class="mono dim" style="font-size:11px;" id="hexBg">#050507</div>
+            </div>
+            <input type="color" id="pickBg" value="#050507" />
+          </div>
+
+          <div class="color-row">
+            <div>
+              <div style="font-size:12.5px; font-weight:600;">Фон плиток и меню</div>
+              <div class="mono dim" style="font-size:11px;" id="hexTile">#111216</div>
+            </div>
+            <input type="color" id="pickTile" value="#111216" />
+          </div>
+
+          <div class="color-row">
+            <div>
+              <div style="font-size:12.5px; font-weight:600;">Цвет рамок</div>
+              <div class="mono dim" style="font-size:11px;" id="hexBorder">#23262f</div>
+            </div>
+            <input type="color" id="pickBorder" value="#23262f" />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="tile-kicker">СКРУГЛЕНИЕ ПЛИТОК</span>
+          <span class="mono" style="font-size:11.5px;" id="radiusVal">20px</span>
+        </div>
+        <input class="range-input" id="pickRadius" type="range" min="6" max="28" value="20" />
+      </div>
+
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="tile-kicker">СКРУГЛЕНИЕ КНОПОК</span>
+          <span class="mono" style="font-size:11.5px;" id="btnRadiusVal">10px</span>
+        </div>
+        <input class="range-input" id="pickBtnRadius" type="range" min="4" max="18" value="10" />
+      </div>
+    </div>
+
+    <div class="modal-foot" style="justify-content:space-between;">
+      <button class="btn btn-subtle btn-sm" id="resetThemeBtn" type="button">Сбросить</button>
+      <button class="btn btn-accent btn-sm" id="doneThemeBtn" type="button">Готово</button>
+    </div>
+  </aside>
+
+  <!-- MODAL: ADD SHOP -->
+  <div class="overlay hidden" id="addShopModal">
+    <form class="modal modal-wide" id="addShopForm">
+      <div class="modal-head">
+        <div>
+          <div class="tile-title">Подключить новый магазин</div>
+          <div class="tile-sub">Ядро создаст папку экземпляра, сгенерирует конфиг и подключит bridge-плагин</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="addShopModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="newShopName">Название магазина</label>
+            <input class="input" id="newShopName" required placeholder="Например: FunPay Keys #2" />
+          </div>
+          <div class="field">
+            <label for="newShopPlatform">Движок / Площадка</label>
+            <select class="select" id="newShopPlatform">
+              <option value="funpay">FunPay Cardinal (Python)</option>
+              <option value="playerok">Playerok Universal (Python)</option>
+            </select>
+          </div>
+
+          <div class="field full" id="fpKeyField">
+            <label for="newShopGoldenKey"><span>FunPay golden_key</span><span class="dim">шифруется DPAPI</span></label>
+            <input class="input mono" id="newShopGoldenKey" type="password" placeholder="32-символьный cookie golden_key..." />
+          </div>
+
+          <div class="field full hidden" id="poCookieField">
+            <label for="newShopCookies"><span>Playerok cookies + __ddg3</span><span class="dim">шифруется DPAPI</span></label>
+            <input class="input mono" id="newShopCookies" type="password" placeholder="token=...; __ddg3=..." />
+          </div>
+
+          <div class="field">
+            <label for="newShopProxy">Прокси (опционально)</label>
+            <input class="input mono" id="newShopProxy" placeholder="socks5://user:pass@ip:port" />
+          </div>
+          <div class="field">
+            <label for="newShopTgToken">Токен встроенной TG-панели</label>
+            <input class="input mono" id="newShopTgToken" placeholder="Опционально (параллельно)" />
+          </div>
+          <div class="field full">
+            <div class="switch-row">
+              <div>
+                <div class="switch-title">Запустить сразу и включить авто-рестарт</div>
+                <div class="switch-desc">Supervisor поднимет процесс и подключит к Bridge Hub</div>
+              </div>
+              <label class="hw-switch"><input type="checkbox" id="newShopAutostart" checked /><span class="hw-track"></span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-subtle" data-close-modal="addShopModal" type="button">Отмена</button>
+        <button class="btn btn-accent" type="submit">Создать экземпляр</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: NEW CUSTOM SECTION -->
+  <div class="overlay hidden" id="newSectionModal">
+    <form class="modal" id="newSectionForm">
+      <div class="modal-head">
+        <div>
+          <div class="tile-title">Новый раздел в навигации</div>
+          <div class="tile-sub">Создайте своё окно (Поставщики, Аккаунты, Закупки и т.д.)</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="newSectionModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="secNameInput">Название раздела</label>
+            <input class="input" id="secNameInput" required placeholder="Например: Прокси-пул" />
+          </div>
+          <div class="field full">
+            <label for="secDescInput">Описание</label>
+            <input class="input" id="secDescInput" placeholder="Краткая заметка о разделе" />
+          </div>
+          <div class="field full">
+            <label for="secColsInput">Колонки через запятую</label>
+            <input class="input" id="secColsInput" required value="Название, Контакт / Ссылка, Цена, Статус, Заметка" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-subtle" data-close-modal="newSectionModal" type="button">Отмена</button>
+        <button class="btn btn-accent" type="submit">Добавить в меню</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: ADD RECORD -->
+  <div class="overlay hidden" id="addRecordModal">
+    <form class="modal" id="addRecordForm">
+      <div class="modal-head">
+        <div class="tile-title" id="addRecordTitle">Новая запись</div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="addRecordModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid" id="addRecordFields"></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-subtle" data-close-modal="addRecordModal" type="button">Отмена</button>
+        <button class="btn btn-accent" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: ADD STOCK -->
+  <div class="overlay hidden" id="addStockModal">
+    <form class="modal" id="addStockForm">
+      <div class="modal-head">
+        <div class="tile-title">Пополнить общий склад</div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="addStockModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="stockTargetSelect">Товар</label>
+            <select class="select" id="stockTargetSelect"></select>
+          </div>
+          <div class="field full">
+            <label for="stockLinesInput">Строки / ключи (по одному на строку)</label>
+            <textarea class="textarea mono" id="stockLinesInput" required placeholder="XXXX-YYYY-ZZZZ-1111&#10;XXXX-YYYY-ZZZZ-2222"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-subtle" data-close-modal="addStockModal" type="button">Отмена</button>
+        <button class="btn btn-accent" type="submit">Загрузить</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL: COMMAND PALETTE -->
+  <div class="overlay hidden" id="cmdModal">
+    <div class="modal cmd-modal">
+      <div class="cmd-input-row">
+        <span class="mono" style="color:var(--accent);">&gt;_</span>
+        <input class="cmd-input" id="cmdInput" type="text" placeholder="Перейти к разделу или выполнить действие..." />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AUTH PREVIEW -->
+  <div class="overlay hidden" id="authModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="brand-mark">LG</div>
+          <div>
+            <div class="tile-title">LGShops — Вход</div>
+            <div class="tile-sub">Cloudflare Tunnel · Turnstile · Инвайт</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal="authModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="seg" style="width:100%; margin-bottom:14px;" id="authModeSeg">
+          <button class="seg-btn active" style="flex:1;" data-auth="login" type="button">Вход</button>
+          <button class="seg-btn" style="flex:1;" data-auth="register" type="button">По инвайту</button>
+          <button class="seg-btn" style="flex:1;" data-auth="setup" type="button">Setup</button>
+        </div>
+
+        <form id="authPreviewForm">
+          <div class="field hidden" id="authExtraField" style="margin-bottom:12px;">
+            <label id="authExtraLabel">Инвайт-код</label>
+            <input class="input mono" id="authExtraInput" placeholder="LG-XXXX-XXXX-XXXX" />
+          </div>
+          <div class="field" style="margin-bottom:12px;">
+            <label>Логин</label>
+            <input class="input" value="owner" />
+          </div>
+          <div class="field">
+            <label>Пароль</label>
+            <input class="input" type="password" value="••••••••••••" />
+          </div>
+
+          <div class="turnstile-box">
+            <span style="display:flex; align-items:center; gap:8px;">
+              <span class="dot dot-ok"></span>
+              <span>Cloudflare Turnstile пройдена</span>
+            </span>
+            <span class="mono dim" style="font-size:10.5px;">CF-GUARD</span>
+          </div>
+
+          <button class="btn btn-accent btn-full" type="submit">Войти в панель</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
